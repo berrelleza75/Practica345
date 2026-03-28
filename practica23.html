@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fecha con Switch</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f0f2f5;
+    }
+    .tarjeta {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 {
+      font-size: 1rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.5rem;
+    }
+    p#fecha {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #222;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="tarjeta">
+    <h1>Fecha de hoy</h1>
+    <p id="fecha"></p>
+  </div>
+
+  <script>
+    // Obtener la fecha actual
+    const hoy = new Date();
+    const numeroDia    = hoy.getDay();      // 0 = domingo ... 6 = sábado
+    const numeroDiaMes = hoy.getDate();     // 1 - 31
+    const numeroMes    = hoy.getMonth();    // 0 = enero ... 11 = diciembre
+    const anio         = hoy.getFullYear();
+
+    // Nombre del día con switch
+    let nombreDia;
+    switch (numeroDia) {
+      case 0: nombreDia = "domingo";    break;
+      case 1: nombreDia = "lunes";      break;
+      case 2: nombreDia = "martes";     break;
+      case 3: nombreDia = "miércoles";  break;
+      case 4: nombreDia = "jueves";     break;
+      case 5: nombreDia = "viernes";    break;
+      case 6: nombreDia = "sábado";     break;
+    }
+
+    // Nombre del mes con switch
+    let nombreMes;
+    switch (numeroMes) {
+      case  0: nombreMes = "Enero";       break;
+      case  1: nombreMes = "Febrero";     break;
+      case  2: nombreMes = "Marzo";       break;
+      case  3: nombreMes = "Abril";       break;
+      case  4: nombreMes = "Mayo";        break;
+      case  5: nombreMes = "Junio";       break;
+      case  6: nombreMes = "Julio";       break;
+      case  7: nombreMes = "Agosto";      break;
+      case  8: nombreMes = "Septiembre";  break;
+      case  9: nombreMes = "Octubre";     break;
+      case 10: nombreMes = "Noviembre";   break;
+      case 11: nombreMes = "Diciembre";   break;
+    }
+
+    // Mostrar la fecha formateada
+    document.getElementById("fecha").textContent =
+      "Hoy es " + nombreDia + " " + numeroDiaMes
+      + " de " + nombreMes + " del año " + anio;
+  </script>
+</body>
+</html>
