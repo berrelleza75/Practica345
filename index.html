@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prácticas JavaScript</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 0.3rem;
+    }
+
+    .sub {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 2rem;
+    }
+
+    .lista { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      border: 1.5px solid #e5e5e5;
+      color: #111;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    a:hover { background: #f9f9f9; border-color: #bbb; }
+
+    .left { display: flex; align-items: center; gap: 1rem; }
+
+    .num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+      background: #111;
+      border-radius: 6px;
+      padding: 0.3rem 0.55rem;
+    }
+
+    .info-title { font-size: 0.95rem; font-weight: 600; }
+    .info-desc  { font-size: 0.75rem; color: #888; margin-top: 0.1rem; }
+
+    .arrow { font-size: 1rem; color: #bbb; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Prácticas JavaScript</h1>
+    <p class="sub">Selecciona una práctica</p>
+
+    <div class="lista">
+      <a href="practica24.html">
+        <div class="left">
+          <div class="num">24</div>
+          <div>
+            <div class="info-title">Fechas con JavaScript</div>
+            <div class="info-desc">Date + switch</div>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a href="practica25.html">
+        <div class="left">
+          <div class="num">25</div>
+          <div>
+            <div class="info-title">Tablas de Multiplicar</div>
+            <div class="info-desc">Ciclos for · tablas del 1 al 10</div>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a href="practica26.html">
+        <div class="left">
+          <div class="num">26</div>
+          <div>
+            <div class="info-title">Tablas Dinámicas</div>
+            <div class="info-desc">Input + ciclos</div>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

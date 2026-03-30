@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Práctica 26 – Tablas Dinámicas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .top-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+    }
+
+    .back {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: #888;
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+    }
+    .back:hover { color: #111; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #f0f0f0;
+      color: #555;
+      border-radius: 4px;
+      padding: 0.2rem 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 1.2rem;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    input[type="number"] {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      width: 90px;
+      padding: 0.55rem 0.8rem;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="number"]:focus { border-color: #111; }
+
+    button {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #111;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #333; }
+
+    .error {
+      display: none;
+      font-size: 0.78rem;
+      color: #dc2626;
+      margin-top: 0.7rem;
+    }
+
+    #resultado {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .tabla-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1.2rem;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+      opacity: 0;
+      animation: fadeIn 0.3s forwards;
+    }
+
+    .tabla-titulo {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid #f0f0f0;
+    }
+
+    .fila {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #666;
+      padding: 0.15rem 0;
+    }
+
+    .fila span { font-weight: 700; color: #111; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-card">
+      <a href="index.html" class="back">← Volver</a>
+      <div class="badge">Ejercicio #26</div>
+      <h1>Tablas Dinámicas</h1>
+
+      <div class="input-row">
+        <label>Generar tablas del 1 al:</label>
+        <input type="number" id="numero" min="1" placeholder="ej: 5"
+          onkeydown="if(event.key==='Enter') generarTablas()"/>
+        <button onclick="generarTablas()">Generar</button>
+      </div>
+      <div class="error" id="error">⚠ Ingresa un número entero positivo.</div>
+    </div>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function generarTablas() {
+      const input      = document.getElementById('numero');
+      const errorEl    = document.getElementById('error');
+      const contenedor = document.getElementById('resultado');
+      const valor      = parseInt(input.value);
+
+      if (!input.value || isNaN(valor) || valor <= 0) {
+        errorEl.style.display = 'block';
+        contenedor.style.display = 'none';
+        contenedor.innerHTML = '';
+        return;
+      }
+
+      errorEl.style.display = 'none';
+      contenedor.innerHTML = '';
+      contenedor.style.display = 'grid';
+
+      for (let i = 1; i <= valor; i++) {
+        const card = document.createElement('div');
+        card.className = 'tabla-card';
+        card.style.animationDelay = (i * 0.045) + 's';
+
+        let html = `<div class="tabla-titulo">Tabla del ${i}</div>`;
+        for (let j = 1; j <= 10; j++) {
+          html += `<div class="fila">${i} × ${j} = <span>${i * j}</span></div>`;
+        }
+        card.innerHTML = html;
+        contenedor.appendChild(card);
+      }
+    }
+  </script>
+</body>
+</html>
